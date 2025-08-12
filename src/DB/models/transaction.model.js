@@ -1,0 +1,40 @@
+import mongoose from "mongoose";
+export const status = {
+  borrowed: "borrowed",
+  returned: "returned",
+};
+const transactionSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    bookId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Book",
+      required: true,
+    },
+    borrowDate: {
+      type: Date,
+      default: Date.now,
+      required: true,
+    },
+    returnDate: {
+      type: Date,
+    },
+    status: {
+      type: String,
+      enum: Object.values(status),
+      default: status.borrowed,
+      required: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+const transactionModel =
+  mongoose.models.Transaction ||
+  mongoose.model("Transaction", transactionSchema);
+export default transactionModel;

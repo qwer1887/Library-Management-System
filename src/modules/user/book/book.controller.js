@@ -1,0 +1,12 @@
+import { Router } from "express";
+import * as BC from "./book.service.js";
+import validation from "../../../middleware/validation.js";
+import * as BV from "./book.validation.js";
+import authentication from "../../../middleware/authentication.js";
+import { adminOnly } from "../../../middleware/authorization.js";
+const bookRouter = Router();
+bookRouter.post("/", authentication, adminOnly, BC.addBook);
+bookRouter.get("/", authentication, BC.getAllBooks);
+bookRouter.put("/:id", authentication, adminOnly, BC.updateBook);
+bookRouter.delete("/:id", authentication, adminOnly, BC.deleteBook);
+export default bookRouter;
